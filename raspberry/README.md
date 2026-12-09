@@ -63,6 +63,23 @@ Opciones de `install.sh` (`./install.sh --help`):
 
 Se puede volver a correr: pisa la configuración con la nueva.
 
+## Horario de encendido y apagado
+
+Sólo Raspberry Pi 5 (usa el reloj de la placa para despertarse):
+
+```bash
+sudo ./set-schedule.sh --on 06:00 --off 20:00   # se apaga y se prende sola
+sudo ./set-schedule.sh --disable                # vuelve a quedar prendida siempre
+```
+
+A la hora de `--off` se apaga de verdad y a la de `--on` arranca sola; la
+fuente tiene que quedar enchufada. Si se la prende a mano fuera de horario
+(o vuelve la luz de noche), queda prendida hasta el próximo `--off`.
+
+Al televisor le avisa por HDMI-CEC. Si no lo soporta o lo tiene apagado
+(Anynet+, Simplink, Bravia Sync… según la marca), queda en "sin señal" de
+noche y hay que usar su propio temporizador.
+
 ## El día a día
 
 - **Se regeneró la clave en el LIS** (o se reusa la Raspberry para otro

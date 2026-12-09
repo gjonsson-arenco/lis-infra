@@ -135,6 +135,20 @@ fi
 sudo -u "$KIOSK_USER" certutil -d "sql:$NSSDB" -D -n lis-server >/dev/null 2>&1 || true
 sudo -u "$KIOSK_USER" certutil -d "sql:$NSSDB" -A -t "P,," -n lis-server -i "$CERT_FILE"
 
+echo "==> Políticas de Chromium (sin cartel de traducción)"
+# El flag --disable-features=Translate no alcanza en las versiones nuevas: el
+# cartel de "traducir esta página" se apaga por política.
+mkdir -p /etc/chromium/policies/managed
+cat > /etc/chromium/policies/managed/lis-kiosk.json <<'EOF'
+{
+  "TranslateEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false
+}
+EOF
+
 echo "==> Configuración (/etc/lis-kiosk.conf)"
 cat > /etc/lis-kiosk.conf <<EOF
 # La edita raspberry/set-url.sh. Después de cambiarla a mano:
@@ -177,6 +191,8 @@ fi
 
 exec "$CHROMIUM" \
   --kiosk \
+  --kiosk-printing \
+  --lang=es-419 \
   --ozone-platform=wayland \
   --noerrdialogs \
   --disable-infobars \
