@@ -145,7 +145,11 @@ cat > /etc/chromium/policies/managed/lis-kiosk.json <<'EOF'
   "DefaultBrowserSettingEnabled": false,
   "PasswordManagerEnabled": false,
   "AutofillAddressEnabled": false,
-  "AutofillCreditCardEnabled": false
+  "AutofillCreditCardEnabled": false,
+  "PrintPreviewUseSystemDefaultPrinter": true,
+  "DefaultPrinterSelection": "{ \"kind\": \"local\", \"namePattern\": \".*\" }",
+  "PrinterTypeDenyList": ["pdf", "privet", "extension"],
+  "PrintHeaderFooter": false
 }
 EOF
 
