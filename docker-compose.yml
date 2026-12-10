@@ -25,8 +25,12 @@ services:
     restart: unless-stopped
     networks:
       - lis-network
-    env_file: .env
+    # Sólo las cuatro variables que la imagen usa, y no `env_file: .env`: con el
+    # .env entero adentro, cualquier cambio en una variable de otro servicio
+    # (un interruptor de integración, ARCA) cambiaba la definición de mysql y
+    # el próximo `up -d` recreaba la base, cortando a todo el stack.
     environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
