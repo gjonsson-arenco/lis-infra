@@ -193,6 +193,20 @@ if [ "${ROTATE:-0}" != "0" ]; then
   fi
 fi
 
+# En la imagen con escritorio el audio sale por PipeWire, que estrena cada
+# salida al 40 % (en su escala, unos -24 dB): el timbre no se oye en una sala.
+# Se sube al máximo; el volumen real se regula en el televisor. La salida
+# puede tardar unos segundos en aparecer después de un arranque en frío.
+if command -v wpctl >/dev/null 2>&1; then
+  for _ in $(seq 1 15); do
+    if wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0 2>/dev/null; then
+      wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null || true
+      break
+    fi
+    sleep 1
+  done
+fi
+
 exec "$CHROMIUM" \
   --kiosk \
   --kiosk-printing \
