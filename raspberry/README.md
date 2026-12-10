@@ -80,6 +80,23 @@ Al televisor le avisa por HDMI-CEC. Si no lo soporta o lo tiene apagado
 (Anynet+, Simplink, Bravia Sync… según la marca), queda en "sin señal" de
 noche y hay que usar su propio temporizador.
 
+## Impresora de tickets del tótem
+
+Con la térmica conectada por USB a la Raspberry del tótem, el ticket lo
+imprime el LIS directo por la red, sin diálogo del navegador:
+
+```bash
+sudo ./share-printer.sh --allow 192.168.4.95   # la IP del servidor del LIS
+```
+
+Publica la impresora en el puerto 9100 y sólo deja entrar al servidor. Después,
+en el LIS (Dispositivos): alta de la impresora como ESC/POS con la IP de la
+Raspberry y el puerto 9100, "Imprimir prueba", y elegirla en el tótem como
+**Impresora de tickets**. La Raspberry necesita IP fija o reserva DHCP.
+
+Sin impresora asignada en el LIS, el ticket lo imprime el navegador del tótem
+(`--kiosk-printing`) en la impresora predeterminada de CUPS.
+
 ## El día a día
 
 - **Se regeneró la clave en el LIS** (o se reusa la Raspberry para otro
