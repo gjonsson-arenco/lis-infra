@@ -82,6 +82,11 @@ services:
       # Cubre adapter + Labcore API + SQL Server de Labcore; si la base del
       # cliente es lenta se sube desde el .env, no acá.
       LIS_ADAPTER_LABCORE_PATIENT_LOOKUP: ${LIS_ADAPTER_LABCORE_PATIENT_LOOKUP:-true}
+      # Numeración de órdenes desde los numeradores de Labcore: las reglas
+      # pareadas en el ABM le piden el número a Labcore al guardar la orden.
+      # Apagado por defecto: sólo lo prende la instancia que comparte la serie
+      # con el Labcore productivo (QA consumiría números de producción).
+      LIS_ADAPTER_LABCORE_ORDER_NUMBERING: ${LIS_ADAPTER_LABCORE_ORDER_NUMBERING:-false}
       LIS_ADAPTER_LABCORE_BASE_URL: http://adapter-labcore:3021
       LIS_ADAPTER_LABCORE_INTERNAL_TOKEN: ${LIS_ADAPTER_LABCORE_INTERNAL_TOKEN}
       LIS_ADAPTER_LABCORE_TIMEOUT_SECONDS: ${LIS_ADAPTER_LABCORE_TIMEOUT_SECONDS:-5}
