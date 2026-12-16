@@ -197,6 +197,15 @@ if [ "$infra_changed" = true ] || [ ${#changed_services[@]} -gt 0 ] || [ "$FORCE
       deploy_failed=true
       echo "ERROR: fallaron las migrations — revisar antes de volver a correr." >&2
     fi
+
+    # Las guías en Markdown viajan con el código del backend (resources/guides);
+    # esto las registra en el catálogo: las nuevas aparecen y las que cambiaron
+    # de versión vuelven a pedir la lectura. No frena el release: una guía mal
+    # escrita no es motivo para dejar el stack sin taggear.
+    echo "==> Sincronizando el catálogo de guías"
+    if ! $COMPOSE exec backend php artisan guides:sync; then
+      echo "ADVERTENCIA: guides:sync terminó con avisos — revisar la salida de arriba." >&2
+    fi
   fi
 
   # La base del chat (`lis_chat`) es propia y no la crea nadie solo: el init de
