@@ -291,6 +291,8 @@ services:
         - NEXT_PUBLIC_AWS_LOCATION_MAP_STYLE
         - NEXT_PUBLIC_GOOGLE_MAPS_KEY
         - NEXT_PUBLIC_GOOGLE_MAP_ID
+        # Marca de ambiente no productivo ("QA"). Vacía en producción.
+        - NEXT_PUBLIC_ENVIRONMENT_LABEL
     image: lis-frontend:cebac-current
     container_name: lis-frontend
     restart: unless-stopped
