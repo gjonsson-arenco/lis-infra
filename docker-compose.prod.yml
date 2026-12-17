@@ -100,6 +100,8 @@ services:
       VIRTUAL_QUEUE_SYNC_ENABLED: ${VIRTUAL_QUEUE_SYNC_ENABLED:-false}
       QUEUE_CONNECTION: database
       LIS_ADAPTER_HEALTHBOOK_TIMEOUT_SECONDS: ${LIS_ADAPTER_HEALTHBOOK_TIMEOUT_SECONDS:-3}
+      # Donde queda montada releases/cebac (ver volumes).
+      RELEASE_NOTES_PATH: /var/www/release-notes
       # Documentos (recetas, comprobantes, informes): el disco y el bucket NO
       # van acá sino en /opt/lis/lis-backend/.env.prod, junto a las
       # credenciales de AWS que ya usan Textract y Bedrock: DOCUMENTS_DISK=s3,
@@ -204,6 +206,11 @@ services:
         target: /backups/secondary
         bind:
           propagation: rslave
+      # Notas de versión: el LIS las muestra en Sistema → Notas de versión
+      # leyendo los Markdown de este mismo repo. Se monta la carpeta (no los
+      # archivos), así que una nota nueva aparece con un `git pull` de
+      # lis-infra en el server, sin recrear el contenedor.
+      - ./releases/cebac:/var/www/release-notes:ro
 
   # Internal-only FastCGI-to-HTTP translator for backend. PHP-FPM doesn't
   # speak HTTP, so broker-gateway/clinical-matcher can't call it directly —

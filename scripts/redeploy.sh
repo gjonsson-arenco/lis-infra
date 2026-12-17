@@ -261,6 +261,8 @@ if [ "$infra_changed" = true ] || [ ${#changed_services[@]} -gt 0 ] || [ "$FORCE
   elif "$INFRA_DIR/scripts/tag-release.sh"; then
     echo "==> Notas del release: desde tu máquina,"
     echo "    ssh <usuario>@<server> 'bash -s' < scripts/release-notes.sh > releases/cebac/<fecha>.md"
+    echo "    y, ya commiteada y pusheada, para publicarla en el LIS:"
+    echo "    ssh <usuario>@<server> 'git -C $INFRA_DIR pull --ff-only'"
   else
     echo "ADVERTENCIA: no se pudo taggear el release en todos los repos —" >&2
     echo "             corré scripts/tag-release.sh a mano cuando lo resuelvas." >&2

@@ -22,6 +22,14 @@
 # El archivo va en lis-infra/releases/<cliente>/<tag sin prefijo>.md, en la
 # rama del cliente, y se commitea ya editado: es el registro de qué se le
 # informó al cliente en cada deploy.
+#
+# Esa misma carpeta es la que el LIS muestra en Sistema → Notas de versión (el
+# backend la tiene montada, ver docker-compose.prod.yml). Después de pushear la
+# nota, para que aparezca sin esperar al próximo deploy:
+#
+#   ssh usuario@server 'git -C /opt/lis/lis-infra pull --ff-only'
+#
+# Se publica el archivo entero: nada que el cliente no deba leer.
 
 set -uo pipefail
 
